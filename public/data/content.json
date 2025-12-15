@@ -1,0 +1,17 @@
+{
+  "features": [
+    {
+      "heading": " Health insurance",
+      "image": "../healthInsurance/images/health-insuranace.png",
+      "info": "Health insurance is your financial shield against rising medical costs. It ensures you get the care you need without worrying about hospitalisation or surgery bills. Want more? You can also personalise your health insurance with add-ons such as OPD+ Rider, Jumpstart, Worldwide Cover, etc. At ICICI Lombard, our policies are designed to be simple and packed with benefits so that you can focus on what truly matters: staying healthy."
+    },
+     
+    {
+      "heading":"Cashless everywhere with an ICICI Lombard health policy",
+      "image":"../healthInsurance/images/hap_cashless_hospital.svg" ,
+       "info" :"With our health insurance plans, you can experience the convenience of cashless hospitalisation across India, at a hospital of your choice. You don't have to worry about arranging money upfront during a medical emergency.Simply visit any hospital, network or non-network to avail yourself of cashless hospitalisation. We will settle the bill on your behalf and send it directly to the hospital. Our cashless facility allows you to focus on what truly matters your health and ensures you receive quality care on time. Be it a planned hospitalisation or an emergency, our cashless feature has you covered."
+
+    }
+
+  ]
+}

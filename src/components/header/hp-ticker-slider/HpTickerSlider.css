@@ -1,0 +1,12 @@
+.hp-ticker-slider {
+  display: block;
+}
+.hp-ticker-txt {
+  background: #fff;
+  font-size: 14px;
+  padding: 1rem 0;
+  color: #282828;
+  font-weight: 800;
+  margin: 0;
+  border-bottom: 1px solid #ffd6c8;
+}

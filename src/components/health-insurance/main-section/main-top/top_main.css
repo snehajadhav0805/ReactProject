@@ -1,0 +1,40 @@
+.main_top_section {
+  display: "flex";
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background-color: rgb(53, 8, 96);
+
+  .plan_list {
+    list-style-type: none;
+    font-size: 15px;
+
+    display: inline-flex;
+    gap: 20px;
+  }
+  .bottom-links {
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1104px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    gap: 50px;
+  }
+}
+.check-feild {
+  display: flex;
+  gap: 5px;
+}
+
+.check-label {
+  color: #8097ac;
+  font-weight: 500;
+  display: flex;
+  gap: 5px;
+
+  .check-terms-condition {
+    color: #8097ac;
+    text-decoration: underline;
+  }
+}

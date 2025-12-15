@@ -1,0 +1,43 @@
+.container {
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1104px;
+  background-color: #fff;
+  border-radius: 15px;
+}
+
+.MuiButtonBase-root {
+  border-right: 1px solid #eaeaea !important;
+  float: left !important;
+  text-align: left !important;
+  font-size: 1.7rem !important;
+  font-weight: 600 !important;
+  color: #979797 !important;
+  position: relative !important;
+  cursor: pointer !important;
+  -webkit-transition: color 0.3s !important;
+  -moz-transition: color 0.3s !important;
+  -ms-transition: color 0.3s !important;
+  transition: color 0.3s !important;
+  padding: 20px !important;
+  width: 275px !important;
+  min-height: 120px !important;
+}
+
+.tab-text-container p {
+  font-size: 12px;
+  letter-spacing: normal;
+  color: #6c6c6c;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.tab-header-container {
+  display: flex;
+  gap: 30px;
+}
+
+.tab-content {
+  color: black;
+  display: flex;
+}

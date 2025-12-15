@@ -1,0 +1,66 @@
+
+{
+  "menu": [
+    {
+      "title": "Motor Insurance",
+      "children": []
+    },
+    {
+      "title": "Health Insurance",
+      "children": [
+         {
+          "name": "Health Insurance",
+          "link": "/health-insurance",
+          "tag": "Bestseller",
+          "description": "Explore our top  health policies",
+          "icon":"../healthInsurance/images/health-insurance-nav-logo.svg"
+        },
+
+        {
+          "name": "Elevate",
+          "link": "/health-insurance/elevate",
+          "tag": "Bestseller",
+          "description": "Comprehensive health plan that covers it all.",
+          "icon":"../healthInsurance/images/elevate.svg"
+        },
+        {
+          "name": "Activate Booster",
+          "link": "/health-insurance/activate-booster",
+          "description": "Boost your coverage with super top-up",
+          "icon":"../healthInsurance/images/activate-booster-nav-logo.svg"
+        },
+        {
+          "name": "Activate Booster (Combo*)",
+          "link": "/health-insurance/activate-booster-combo",
+          "description": "High sum insured, low premium combo",
+          "icon":"../healthInsurance/images/ab-combo-nav-logo.svg"
+        }
+      ]
+    },
+    {
+      "title": "Travel Insurance",
+      "children": []
+    },
+    {
+      "title": "SME Insurance",
+      "children": []
+    },
+    {
+      "title": "Corporate Insurance",
+      "children": []
+    },
+    {
+      "title": "Other Insurance",
+      "children": []
+    },
+    {
+      "title": "Renewals",
+      "children": []
+    },
+    {
+      "title": "Claims",
+      "children": []
+    }
+  ]
+  
+}
