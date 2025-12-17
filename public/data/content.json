@@ -3,15 +3,41 @@
     {
       "heading": " Health insurance",
       "image": "../healthInsurance/images/health-insuranace.png",
+      "direction": "left",
       "info": "Health insurance is your financial shield against rising medical costs. It ensures you get the care you need without worrying about hospitalisation or surgery bills. Want more? You can also personalise your health insurance with add-ons such as OPD+ Rider, Jumpstart, Worldwide Cover, etc. At ICICI Lombard, our policies are designed to be simple and packed with benefits so that you can focus on what truly matters: staying healthy."
     },
-     
+
     {
-      "heading":"Cashless everywhere with an ICICI Lombard health policy",
-      "image":"../healthInsurance/images/hap_cashless_hospital.svg" ,
-       "info" :"With our health insurance plans, you can experience the convenience of cashless hospitalisation across India, at a hospital of your choice. You don't have to worry about arranging money upfront during a medical emergency.Simply visit any hospital, network or non-network to avail yourself of cashless hospitalisation. We will settle the bill on your behalf and send it directly to the hospital. Our cashless facility allows you to focus on what truly matters your health and ensures you receive quality care on time. Be it a planned hospitalisation or an emergency, our cashless feature has you covered."
-
+      "heading": "Cashless everywhere with an ICICI Lombard health policy",
+      "image": "../healthInsurance/images/hap_cashless_hospital.svg",
+      "direction": "right",
+      "info": "With our health insurance plans, you can experience the convenience of cashless hospitalisation across India, at a hospital of your choice. You don't have to worry about arranging money upfront during a medical emergency.Simply visit any hospital, network or non-network to avail yourself of cashless hospitalisation. We will settle the bill on your behalf and send it directly to the hospital. Our cashless facility allows you to focus on what truly matters your health and ensures you receive quality care on time. Be it a planned hospitalisation or an emergency, our cashless feature has you covered."
     }
-
-  ]
+  ],
+  "advantage": [
+    {
+      "heading": "10,700+ Network hospitals",
+      "image": "../healthInsurance/images/network-hospital.svg",
+      "direction": "left",
+      "info": "Cashless approval in 60 mins "
+    },
+    {
+      "heading": "IL Take Care app",
+      "image": "../healthInsurance/images/IL-Take-Care-app.svg",
+      "direction": "left",
+      "info": "Quick claim intimation, teleconsultation, OPD claims, and more "
+    },
+    {
+      "heading": "24/7 customer support",
+      "image": "../healthInsurance/images/customer-support.svg",
+      "direction": "left",
+      "info": "Assistance whenever you need it "
+    }
+  ],
+  "basicCover": {
+    "heading": "What is Befit Cover?",
+    "image": "../healthInsurance/images/benifit-cover.png",
+    "direction": "left",
+    "info": "The Befit cover offers you access to OPD services, including doctor consultation, pharmacy, diagnostics services, and more on a cashless basis. It also covers daycare procedures that don't require hospitalisation. The Befit cover offers you 360-degree support as per your needs."
+  }
 }
