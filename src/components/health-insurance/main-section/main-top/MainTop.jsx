@@ -30,7 +30,7 @@ function MainTop() {
             </a>
           </li>
         </ul>
-        <TabContainer selectedTab={"1"} />
+        <TabContainer  />
 
         <div className="bottom-links">
           <div class="check-feild">

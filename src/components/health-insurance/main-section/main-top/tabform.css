@@ -108,3 +108,18 @@
   /* padding: 10px 10px;
   border-radius: 5px; */
 }
+
+.MuiInputBase-root {
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Input padding */
+.MuiInputBase-input {
+  padding: 10px 12px !important;
+}
+
+/* Calendar popup z-index */
+.MuiPopper-root {
+  z-index: 1400 !important;
+}
