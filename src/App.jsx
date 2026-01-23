@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Header from "./components/header/Header";
 import HealthInsurance from "./components/health-insurance/HealthInsurance";
 import Home from "./pages/Home";
-import Elevate from "./pages/Elevate/Elevate"
+import Elevate from "./pages/Elevate/Elevate";
 import ActivateBoosterCombo from "./pages/activate-booster-combo/ActivateBoosterCombo";
 import ActivateBooster from "./pages/activate-Booster/ActivateBooster";
 import { store } from "./redux/store/tabStore";
@@ -12,23 +12,21 @@ import HealthInsurancePage from "./pages/health-insurance/HealthInsurance";
 function App() {
   return (
     <>
-    <Provider store={store}>
-      <BrowserRouter>
+      <Provider store={store}>
+        <BrowserRouter>
+          <Header />
+          <Routes>
+            <Route path="/" element={<Home />} />
 
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/health-insurance" element={<HealthInsurance />}>
-             <Route path="" element={<HealthInsurancePage />} />
             <Route path="elevate" element={<Elevate />} />
             <Route path="activate-booster" element={<ActivateBooster />} />
-            <Route path="activate-booster-combo" element={<ActivateBoosterCombo />} />
-          </Route>
-        </Routes>
-
-      </BrowserRouter>
+            <Route
+              path="activate-booster-combo"
+              element={<ActivateBoosterCombo />}
+            />
+          </Routes>
+        </BrowserRouter>
       </Provider>
-      
     </>
   );
 }
