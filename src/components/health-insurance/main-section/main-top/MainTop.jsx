@@ -40,7 +40,7 @@ function MainTop() {
             />
             <label for="term-check">
               <span class="check-label">
-                I agree to the{" "}
+                I agree to the
                 <a
                   href="/legal/privacy-policy"
                   target="_blank"

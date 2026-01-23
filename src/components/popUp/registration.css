@@ -1,0 +1,6 @@
+.MuiFormControlLabel-root {
+  .MuiButtonBase-root {
+    width: 100px !important;
+    min-height: 50px !important;
+  }
+}
