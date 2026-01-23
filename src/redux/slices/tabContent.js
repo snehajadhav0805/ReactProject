@@ -3,7 +3,7 @@ import {createSlice} from '@reduxjs/toolkit';
  const tabSlice=createSlice({
     name:"tab",
     initialState:{
-        activeTab:"3"
+        activeTab:"1"
     },
     reducers:{
         setActiveTab:(state,action)=>{

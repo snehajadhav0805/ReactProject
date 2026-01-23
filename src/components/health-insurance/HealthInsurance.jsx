@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Header from "../header/Header";
 import MainTop from "./main-section/main-top/MainTop";
-import Content from "./main-section/content/Content";
+import Footer from "../footer/footer";
 
 function HealthInsurance() {
   return (
@@ -9,6 +9,7 @@ function HealthInsurance() {
       <MainTop />
 
       <Outlet />
+      <Footer />
     </>
   );
 }

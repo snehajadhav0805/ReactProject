@@ -1,0 +1,42 @@
+.footer-container {
+  background: #f5f5f5;
+  padding: 86px 0;
+
+  padding-right: 15px;
+  padding-left: 15px;
+  .footer-content {
+    padding: 15px 15px;
+  }
+}
+
+.item-container {
+  max-width: 100% !important;
+  .MuiPaper-root {
+    width: 100% !important;
+  }
+  .MuiAccordionSummary-root {
+    width: 100% !important;
+    min-height: 60px !important;
+    padding: 0px 20px !important;
+  }
+}
+
+.footer-menu {
+  display: flex;
+  width: 25%;
+}
+.MuiAccordionDetails-root {
+  display: flex;
+  gap: 40px;
+}
+.Mui-expanded {
+  margin: 5px 0px !important;
+}
+.footer-menu-items {
+  flex-direction: column;
+  width: 25%;
+  gap: 10px;
+}
+.sub-links {
+  margin-bottom: 0%;
+}
