@@ -42,7 +42,6 @@ function Menu() {
                 <div className="dropdown-content">
                   {item.children.map((subItem) => {
                     return (
-                    
                         <div className="sub-menu-container" key={subItem.name} onClick={()=>navigateTo(subItem.link)}>
                           <img
                             style={{ width: "50px", height: "20px" }}
@@ -55,7 +54,6 @@ function Menu() {
                             </span>
                           </div>
                         </div>
-                     
                     );
                   })}
                 </div>

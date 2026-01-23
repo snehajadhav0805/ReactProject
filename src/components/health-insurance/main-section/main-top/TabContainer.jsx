@@ -6,6 +6,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import { useDispatch, useSelector } from "react-redux";
 import "./TabContainer.css";
 import TabForm from "./TabForm";
+import InfoOutlineIcon from "@mui/icons-material/InfoOutline";
 import { setActiveTab } from "../../../../redux/slices/tabContent";
 import { useEffect } from "react";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -16,13 +17,15 @@ function TabContainer() {
   //const [value, setValue] = useState(selectedTab);
   const activeTab = useSelector((state) => state.tab.activeTab);
   const location = useLocation();
-  console.log("Active Tab:", activeTab);
+  //console.log("Active Tab:", activeTab);
   const dispatch = useDispatch();
 
   useEffect(() => {
-    console.log("Location Pathname:", location.pathname);
     if (location.pathname) {
-      if (location.pathname.includes("activate-booster") && !location.pathname.includes("combo")) {
+      if (
+        location.pathname.includes("activate-booster") &&
+        !location.pathname.includes("combo")
+      ) {
         console.log("Dispatching for activate-booster");
         dispatch(setActiveTab("2"));
       } else if (location.pathname.includes("activate-booster-combo")) {
@@ -42,6 +45,17 @@ function TabContainer() {
     console.log(event, newValue);
     dispatch(setActiveTab(newValue));
   };
+
+  function handleElevateSubmit(values) {
+    console.log("Elevate form submitted", values);
+  }
+  function handleActivateBoosterSubmit(values) {
+    console.log("handleActivateBoosterSubmit", values);
+  }
+  function handleActivateBoosterComboSubmit(values) {
+    console.log("handleActivateBoosterComboSubmit", values);
+  }
+
   return (
     <>
       <div className="container">
@@ -98,7 +112,7 @@ function TabContainer() {
                         <p>Boost your coverage with super top-up</p>
                       </div>
                       <img
-                        src="../healthInsurance/images/elevateIcon.svg"
+                        src="../healthInsurance/images/health-booster.svg"
                         alt="Elevate"
                       />
                     </div>
@@ -111,17 +125,11 @@ function TabContainer() {
                   <Box display="flex" alignItems="center" gap={1}>
                     <div className="tab-header-container">
                       <div className="tab-text-container">
-                        <img
-                          src="../healthInsurance/images/elevate.svg"
-                          alt="Elevate"
-                        />
-                        <p>
-                          Comprehensive health plan powered by AI that covers it
-                          all
-                        </p>
+                        <h6>Activate Booster (Combo)</h6>
+                        <p>High sum insured, low premium combo</p>
                       </div>
                       <img
-                        src="../healthInsurance/images/elevateIcon.svg"
+                        src="../healthInsurance/images/ab-combo-nav-logo.svg"
                         alt="Elevate"
                       />
                     </div>
@@ -134,17 +142,11 @@ function TabContainer() {
                   <Box display="flex" alignItems="center" gap={1}>
                     <div className="tab-header-container">
                       <div className="tab-text-container">
-                        <img
-                          src="../healthInsurance/images/elevate.svg"
-                          alt="Elevate"
-                        />
-                        <p>
-                          Comprehensive health plan powered by AI that covers it
-                          all
-                        </p>
+                        <h6>Personal Protect</h6>
+                        <p>Financial support for life-impacting injuries</p>
                       </div>
                       <img
-                        src="../healthInsurance/images/elevateIcon.svg"
+                        src="../healthInsurance/images/personal-protect.svg"
                         alt="Elevate"
                       />
                     </div>
@@ -157,18 +159,66 @@ function TabContainer() {
           <TabPanel value="1">
             <div className="tab-content">
               <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <TabForm />
+                <TabForm onFormSubmit={handleElevateSubmit} />
               </LocalizationProvider>
+            </div>
+            <div className="links-container">
+              <label className="link">
+                <div className="link-btn">Port existing policy</div>
+                <InfoOutlineIcon />
+              </label>
+
+              <label className="link">
+                <div className="link-btn">
+                  Get NRI health insurance at <strong>25% off</strong>
+                </div>
+                <InfoOutlineIcon />
+              </label>
             </div>
           </TabPanel>
           <TabPanel value="2">
-            <div className="tab-content">Tab two</div>
+            <div className="tab-content">
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <TabForm onFormSubmit={handleActivateBoosterSubmit} />
+              </LocalizationProvider>
+            </div>
           </TabPanel>
           <TabPanel value="3">
-            <div className="tab-content">Tab three</div>
+            <div className="tab-content">
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <TabForm onFormSubmit={handleActivateBoosterComboSubmit} />
+              </LocalizationProvider>
+            </div>
+            <div className="links-container">
+              <label className="link">
+                <div className="link-btn">
+                  Get NRI health insurance at <strong>25% off</strong>
+                </div>
+                <InfoOutlineIcon />
+              </label>
+            </div>
           </TabPanel>
           <TabPanel value="4">
-            <div className="tab-content">Tab four</div>
+            <div className="tab-content">
+              <form
+                className="d-flex justify-content-space-evenly"
+                onSubmit={(e) => e.preventDefault}
+              >
+                <input
+                  type="text"
+                  placeholder="mobile number"
+                  className="mobile-input"
+                />
+                <input
+                  type="email"
+                  placeholder=" email"
+                  className="email-input"
+                />
+                <button type="submit" className="get-quote-btn">
+                  Get Quote
+                </button>
+              </form>
+            </div>
           </TabPanel>
         </TabContext>
       </div>

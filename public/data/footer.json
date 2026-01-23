@@ -1,0 +1,82 @@
+{
+  "footerMenu1": [
+    {
+      "title": "Products",
+      "items": [
+        "Motor Insurance",
+        "Car Insurance",
+        "Two Wheeler Insurance",
+        "Health Insurance",
+        "Travel Insurance"
+      ]
+    },
+    {
+      "title": "Services",
+      "items": [
+        "Customer Support",
+        "Citizen Charter",
+        "Retrieve Quote",
+        "Unclaimed Amount",
+        "Intimate PA claim",
+        "Renew Your Policy"
+      ]
+    },
+    {
+      "title": "Legal",
+      "items": [
+        "Privacy Policy",
+        "Insure App Privacy Policy",
+        "Product Withdrawal",
+        "Do Not Call Registry",
+        "General Terms & Conditions",
+        "Disclaimer",
+        "Insurance Ombudsman",
+        "Policy for Policyholder’s Interest Protection & Grievance Redressal",
+        "ICICI Lombard Product List"
+      ]
+    },
+    {
+      "title": "About Us",
+      "items": [
+        "Overview",
+        "Promoters",
+        "CSR",
+        "Risk Management",
+        "Public Disclosures"
+      ]
+    },
+    {
+      "title": "Others",
+      "items": [
+        "Agents’Portal",
+        "Corporate Login",
+        "Suspended Agents",
+        "BAGI Blacklisted Agents",
+        "Distribution Channels",
+        "Pradhan Mantri Suraksha Bima Yojna",
+        "Hospital Empanelment Criteria",
+        "Account Aggregator",
+        "International Business (IIO)",
+        "Sitemap",
+        "Become an Agent (SME)"
+      ]
+    }
+  ],
+  "footerMenu2": [
+    {
+      "title": "Info Center",
+      "items": [
+        "Cashless Hospitals",
+        "Cashless Garages",
+        "Branch Network",
+        "Blogs",
+        "Expert Blogs",
+        "Info Centre",
+        "FAQs"
+      ]
+    },
+    {
+      "title": "Renewal"
+    }
+  ]
+}

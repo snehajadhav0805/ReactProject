@@ -1,12 +1,12 @@
 import "./tabform.css";
 import { Formik, Form, Field, ErrorMessage, FieldArray } from "formik";
 import * as Yup from "yup";
-import InfoOutlineIcon from "@mui/icons-material/InfoOutline";
+import "react-datepicker/dist/react-datepicker.css";
+import DatePicker from "react-datepicker";
 import Popper from "@mui/material/Popper";
 import Paper from "@mui/material/Paper";
 import ClickAwayListener from "@mui/material/ClickAwayListener";
 import { useRef, useState } from "react";
-import { DatePicker } from "@mui/x-date-pickers";
 
 const validationSchema = Yup.object({
   adults: Yup.array()
@@ -29,7 +29,25 @@ const validationSchema = Yup.object({
     )
     .min(1, "At least 1 adult is required"),
 
-  kids: Yup.array().min(0),
+  kids: Yup.array().of(
+    Yup.date()
+      .nullable()
+      .required("Date of birth is required")
+      .test(
+        "kid-age-range",
+        "Kid age must be between 3 months and 30 years",
+        (value) => {
+          if (!value) return false;
+
+          const today = new Date();
+          const ageInMonths =
+            (today.getFullYear() - value.getFullYear()) * 12 +
+            (today.getMonth() - value.getMonth());
+
+          return ageInMonths >= 3 && ageInMonths <= 360;
+        }
+      )
+  ),
 
   mobile: Yup.string()
     .matches(/^[6-9]\d{9}$/, "Enter valid mobile number")
@@ -44,7 +62,7 @@ const validationSchema = Yup.object({
   terms: Yup.boolean().oneOf([true], "You must accept terms"),
 });
 
-export default function TabForm() {
+export default function TabForm({ onFormSubmit }) {
   const parentRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [childOpen, setChildOpen] = useState(false);
@@ -74,6 +92,7 @@ export default function TabForm() {
         validationSchema={validationSchema}
         onSubmit={(values) => {
           console.log("Form Data:", values);
+          onFormSubmit(values);
         }}
       >
         {({ values, setFieldValue }) => (
@@ -87,6 +106,7 @@ export default function TabForm() {
                     onClick={() => {
                       if (values.adults.length >= 1) {
                         setFieldValue("adults", values.adults.slice(0, -1));
+                        setFieldValue("kids", []);
                       }
                     }}
                   >
@@ -101,6 +121,7 @@ export default function TabForm() {
                     onClick={() => {
                       setFieldValue("adults", [...values.adults, null]);
                       setOpen(true);
+                      setFieldValue("kids", []);
                     }}
                   >
                     +
@@ -114,7 +135,7 @@ export default function TabForm() {
                 <div className="counter">
                   <button
                     type="button"
-                     onClick={() => {
+                    onClick={() => {
                       if (values.kids.length >= 1) {
                         setFieldValue("kids", values.kids.slice(0, -1));
                       }
@@ -129,7 +150,7 @@ export default function TabForm() {
                     type="button"
                     disabled={
                       values.kids.length >= 3 ||
-                      (values.adults.length== 0 && values.kids.length == 1)
+                      (values.adults.length == 0 && values.kids.length == 1)
                     }
                     onClick={() => {
                       setFieldValue("kids", [...values.kids, null]);
@@ -139,6 +160,7 @@ export default function TabForm() {
                     +
                   </button>
                 </div>
+                <ErrorMessage name="kids" component="div" className="error" />
               </div>
             </div>
             <div className="item-container">
@@ -188,7 +210,7 @@ export default function TabForm() {
               style={{ zIndex: 1300 }}
             >
               <ClickAwayListener
-                onClickAway={() => handleClose(values.adults.lenth)}
+                onClickAway={() => handleClose(values.adults.length)}
               >
                 <Paper
                   sx={{
@@ -200,21 +222,23 @@ export default function TabForm() {
                     {({ remove }) => (
                       <>
                         {values.adults.map((dob, index) => (
-                          <div key={index} style={{ marginBottom: 12 }}>
+                          <div key={index} className="d-flex mb-3 gap-5">
                             <DatePicker
-                              label={`Adult ${index + 1} DOB`}
-                              value={values.adults[index]}
-                              onChange={(newValue) =>
-                                setFieldValue(`adults.${index}`, newValue)
+                              selected={values.adults[index]}
+                              onChange={(date) =>
+                                setFieldValue(`adults.${index}`, date)
                               }
-                              disableFuture
-                              slotProps={{
-                                textField: {
-                                  size: "small",
-                                  fullWidth: true,
-                                },
-                              }}
+                              dateFormat="dd-MM-yyyy"
+                              placeholderText="DD-MM-YYYY"
+                              showYearDropdown
+                              showMonthDropdown
+                              dropdownMode="select"
+                              className="custom-datepicker"
                             />
+
+                            {/* {touched.dob && errors.dob && (
+                              <div style={{ color: "red" }}>{errors.dob}</div>
+                            )} */}
 
                             {/* <ErrorMessage
                               name={`adults.${index}`}
@@ -224,16 +248,20 @@ export default function TabForm() {
 
                             <button
                               type="button"
-                              onClick={() => remove(index)}
+                              onClick={() =>{ remove(index)
+                                setFieldValue("kids", []);
+                              }
+
+                              }
                               style={{ marginLeft: 5 }}
                             >
                               ❌
                             </button>
                           </div>
                         ))}
-                        <div>
+                        <div className="d-flex justify-content-end pe-2">
                           <button
-                            onClick={() => handleClose(values.adults.length)}
+                          onClick={() => setOpen(false)}
                           >
                             Add
                           </button>
@@ -245,7 +273,7 @@ export default function TabForm() {
               </ClickAwayListener>
             </Popper>
             <Popper
-              open={childOpen}
+              open={childOpen && values.kids.length > 0}
               anchorEl={childRef.current}
               placement="bottom-start"
               modifiers={[
@@ -273,20 +301,18 @@ export default function TabForm() {
                     {({ remove }) => (
                       <>
                         {values.kids.map((dob, index) => (
-                          <div key={index} style={{ marginBottom: 12 }}>
+                          <div key={index} className="d-flex mb-3 gap-5">
                             <DatePicker
-                              label={`kids ${index + 1} DOB`}
-                              value={values.kids[index]}
-                              onChange={(newValue) =>
-                                setFieldValue(`kids.${index}`, newValue)
+                              selected={values.kids[index]}
+                              onChange={(date) =>
+                                setFieldValue(`kids.${index}`, date)
                               }
-                              disableFuture
-                              slotProps={{
-                                textField: {
-                                  size: "small",
-                                  fullWidth: true,
-                                },
-                              }}
+                              dateFormat="dd-MM-yyyy"
+                              placeholderText="DD-MM-YYYY"
+                              showYearDropdown
+                              showMonthDropdown
+                              dropdownMode="select"
+                              className="custom-datepicker"
                             />
 
                             {/* <ErrorMessage
@@ -304,9 +330,9 @@ export default function TabForm() {
                             </button>
                           </div>
                         ))}
-                        <div>
+                        <div className="d-flex justify-content-end pe-2">
                           <button
-                            onClick={() => handleClose(values.kids.length)}
+                            onClick={() => setChildOpen(false)}
                           >
                             Add
                           </button>
@@ -320,19 +346,6 @@ export default function TabForm() {
           </Form>
         )}
       </Formik>
-      <div className="links-container">
-        <label className="link">
-          <div className="link-btn">Port existing policy</div>
-          <InfoOutlineIcon />
-        </label>
-
-        <label className="link">
-          <div className="link-btn">
-            Get NRI health insurance at <strong>25% off</strong>
-          </div>
-          <InfoOutlineIcon />
-        </label>
-      </div>
     </div>
   );
 }
